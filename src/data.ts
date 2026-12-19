@@ -44,17 +44,9 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    role: "AI Automation Intern",
-    company: "Rashmi Group",
-    period: "Jun 2026 – Jul 2026",
-    mode: "On-site · Pathankot",
-    points: ["Built automation for production-line workflows using Python, LangGraph, Node.js and React."],
-    tags: ["LangGraph", "Python", "Node.js", "React"],
-  },
-  {
     role: "AI / ML Intern",
     company: "NHPC Limited",
-    period: "Dec 2025 – Present",
+    period: "Dec 2026 – Jan 2027",
     mode: "Internship",
     points: [
       "Build LLM- and VLM-based systems for internal use cases, including RAG pipelines that index and query company data.",
@@ -62,6 +54,14 @@ export const experience: Experience[] = [
       "Test model outputs, debug pipeline failures and document design decisions.",
     ],
     tags: ["LLMs", "VLMs", "RAG", "Embeddings"],
+  },
+  {
+    role: "AI Automation Intern",
+    company: "Rashmi Group",
+    period: "Jun 2026 – Jul 2026",
+    mode: "On-site · Pathankot",
+    points: ["Built automation for production-line workflows using Python, LangGraph, Node.js and React."],
+    tags: ["LangGraph", "Python", "Node.js", "React"],
   },
   {
     role: "Software Developer Intern",
