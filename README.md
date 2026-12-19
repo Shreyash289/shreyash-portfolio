@@ -1,5 +1,7 @@
 # Shreyash Mishra | Portfolio
 
+**🌐 Live site: [shreyash-portfolio-one.vercel.app](https://shreyash-portfolio-one.vercel.app/)**
+
 My personal portfolio: an animated, responsive single-page site with dark and light themes.
 
 **Built with** React, TypeScript, Vite, Tailwind CSS and Framer Motion.
