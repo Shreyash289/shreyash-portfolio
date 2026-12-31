@@ -4,7 +4,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { profile } from "../data";
 import { Reveal, Section } from "./ui";
 
-const field = "mt-2 w-full rounded-xl border border-line bg-bg/60 px-4 py-3 outline-none transition focus:border-violet focus:ring-2 focus:ring-violet/30";
+const field = "mt-2 w-full rounded-md border border-muted/60 bg-bg px-4 py-3 text-base transition focus:border-accent";
 
 export default function Contact() {
   // No server needed: this opens the visitor's own email app with the message filled in.
@@ -23,36 +23,36 @@ export default function Contact() {
   ];
 
   return (
-    <Section id="contact" title={<>Let's <span className="text-gradient">talk</span></>} subtitle="Have an internship, a project or an idea in mind? Send me a message.">
+    <Section id="contact" title="Write to me" subtitle="Have an internship, a project or an idea in mind? Send me a message.">
       <div className="grid gap-12 lg:grid-cols-2">
         <Reveal>
           <ul className="space-y-5">
             {contacts.map((c) => (
               <li key={c.href}>
-                <a href={c.href} className="flex items-center gap-4 break-all transition hover:text-cyan">
-                  <span className="text-violet">{c.icon}</span> {c.label}
+                <a href={c.href} className="flex items-center gap-4 break-all text-lg transition hover:text-accent">
+                  <span className="text-accent">{c.icon}</span> {c.label}
                 </a>
               </li>
             ))}
             <li className="flex items-center gap-4">
-              <MapPin size={20} className="text-violet" /> {profile.location}
+              <MapPin size={20} className="text-accent" /> {profile.location}
             </li>
           </ul>
         </Reveal>
         <Reveal delay={0.1}>
-          <form onSubmit={submit} className="glass space-y-5 rounded-3xl p-6 sm:p-8">
-            <label className="block text-sm font-medium">
+          <form onSubmit={submit} className="space-y-5">
+            <label className="block font-semibold">
               Your name
               <input name="name" required autoComplete="name" className={field} />
             </label>
-            <label className="block text-sm font-medium">
+            <label className="block font-semibold">
               Message
               <textarea name="message" required rows={5} className={field} />
             </label>
-            <button className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-violet-600 px-6 py-3 font-semibold text-white transition hover:bg-violet-500">
+            <button className="button cursor-pointer">
               Write email <Send size={18} />
             </button>
-            <p className="text-center text-sm text-muted">Opens your email app with the message ready to send.</p>
+            <p className="text-muted">Opens your email app with the message ready to send.</p>
           </form>
         </Reveal>
       </div>

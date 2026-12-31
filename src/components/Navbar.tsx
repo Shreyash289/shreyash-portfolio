@@ -1,13 +1,13 @@
-import { motion, useScroll, useSpring } from "framer-motion";
+import { motion } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { profile } from "../data";
 
 const links = [
-  { href: "#about", label: "About" },
   { href: "#experience", label: "Experience" },
-  { href: "#skills", label: "Skills" },
+  { href: "#about", label: "About" },
   { href: "#projects", label: "Projects" },
+  { href: "#skills", label: "Skills" },
   { href: "#achievements", label: "Achievements" },
   { href: "#contact", label: "Contact" },
 ];
@@ -17,8 +17,6 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
   const [light, setLight] = useState(() => document.documentElement.classList.contains("light"));
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -49,17 +47,15 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <motion.div style={{ scaleX: progress }} className="h-[3px] origin-left bg-gradient-to-r from-violet via-pink to-cyan" />
       <div className="px-3 pt-3">
         <nav
           aria-label="Main"
-          className={`mx-auto flex max-w-6xl items-center justify-between rounded-2xl border px-4 py-3 transition-all duration-300 ${
-            scrolled || open ? "border-line bg-bg/85 shadow-lg shadow-black/10 backdrop-blur-xl" : "border-transparent"
+          className={`mx-auto flex max-w-6xl items-center justify-between rounded-lg border px-4 py-2.5 transition-colors duration-300 ${
+            scrolled || open ? "border-line bg-bg/95" : "border-transparent text-lampwhite"
           }`}
         >
-          <a href="#top" className="flex items-center gap-2 font-display text-lg font-bold">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-violet to-cyan text-sm text-white">SM</span>
-            {profile.firstName}
+          <a href="#top" className="flex items-center gap-2 font-display text-2xl leading-none font-bold whitespace-nowrap">
+            {profile.name}
           </a>
 
           <ul className="hidden items-center gap-1 lg:flex">
@@ -68,11 +64,9 @@ export default function Navbar() {
                 <a
                   href={l.href}
                   aria-current={active === l.href ? "true" : undefined}
-                  className={`relative isolate rounded-lg px-3 py-2 text-sm transition-colors hover:text-ink ${active === l.href ? "text-ink" : "text-muted"}`}
+                  className={`relative isolate rounded-md px-3 py-2 transition-colors ${active === l.href ? "text-accent" : "opacity-85 hover:opacity-100"}`}
                 >
-                  {active === l.href && (
-                    <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-lg bg-surface ring-1 ring-line" />
-                  )}
+                  {active === l.href && <motion.span layoutId="nav-line" className="absolute inset-x-3 bottom-1 -z-10 h-0.5 bg-accent" />}
                   {l.label}
                 </a>
               </li>
@@ -83,7 +77,7 @@ export default function Navbar() {
             <button
               onClick={toggleTheme}
               aria-label={light ? "Switch to dark theme" : "Switch to light theme"}
-              className="grid h-10 w-10 cursor-pointer place-items-center rounded-xl border border-line bg-surface transition hover:border-violet"
+              className="grid h-11 w-11 cursor-pointer place-items-center rounded-md transition hover:text-lamp"
             >
               {light ? <Moon size={18} /> : <Sun size={18} />}
             </button>
@@ -91,7 +85,7 @@ export default function Navbar() {
               href={profile.resume}
               target="_blank"
               rel="noreferrer"
-              className="hidden rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-violet-500 sm:block"
+              className="button hidden min-h-0 px-4 py-2 sm:inline-flex"
             >
               Resume
             </a>
@@ -99,7 +93,7 @@ export default function Navbar() {
               onClick={() => setOpen(!open)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className="grid h-10 w-10 cursor-pointer place-items-center rounded-xl border border-line bg-surface lg:hidden"
+              className="grid h-11 w-11 cursor-pointer place-items-center rounded-md lg:hidden"
             >
               {open ? <X size={18} /> : <Menu size={18} />}
             </button>
@@ -107,10 +101,10 @@ export default function Navbar() {
         </nav>
 
         {open && (
-          <ul className="mx-auto mt-2 max-w-6xl rounded-2xl border border-line bg-bg p-2 shadow-xl lg:hidden">
+          <ul className="mx-auto mt-2 max-w-6xl rounded-lg border border-line bg-bg p-2 lg:hidden">
             {[...links, { href: profile.resume, label: "Resume" }].map((l) => (
               <li key={l.href}>
-                <a href={l.href} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3 hover:bg-surface">
+                <a href={l.href} onClick={() => setOpen(false)} className="block rounded-md px-4 py-3 hover:bg-surface">
                   {l.label}
                 </a>
               </li>
