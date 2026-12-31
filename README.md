@@ -1,10 +1,19 @@
 # Shreyash Mishra | Portfolio
 
-**🌐 Live site: [shreyash-portfolio-one.vercel.app](https://shreyash-portfolio-one.vercel.app/)**
+**Live site: [shreyash-portfolio-one.vercel.app](https://shreyash-portfolio-one.vercel.app/)**
 
-My personal portfolio: an animated, responsive single-page site with dark and light themes.
+![A wooden boat at night on a river, with a gate of light bulbs spelling Shreyash Mishra](public/preview.jpg)
 
-**Built with** React, TypeScript, Vite, Tailwind CSS and Framer Motion.
+You sit at the front of a boat, and scrolling takes you down a river past the places in my story: the ghats of Varanasi, a signal tower for remote work, a steel plant, a hydro dam, and sunrise over the sea at Chennai.
+
+**Built with** React, TypeScript, Vite, Tailwind CSS, Three.js and Framer Motion.
+
+## How the river works
+
+- Everything in the scene is made in code: the buildings, the boat, and the stone, wood and concrete textures. There are no 3D files or photos to download.
+- `src/river/world.ts` holds the boat, water, sky and camera route. `src/river/places.ts` builds each place.
+- Phones and slower computers draw fewer pixels and skip the lens glow.
+- People who turn off motion, or whose device has no 3D, get the same words over a still picture.
 
 ## Run it locally
 
@@ -13,15 +22,11 @@ npm install
 npm run dev
 ```
 
-## Deploy on Vercel
-
-1. Go to [vercel.com/new](https://vercel.com/new) and import this repository.
-2. Vercel reads the settings from `vercel.json`, so just click **Deploy**.
-
-Every push to `main` redeploys the site.
-
 ## Update the content
 
-- Text, projects, skills and links: `src/data.ts`
+- Text, projects, skills, links and river stops: `src/data.ts`
+- Project pictures: `public/projects`
 - Resume: replace `public/Shreyash_Mishra_Resume.pdf`
 - Colours: the variables at the top of `src/index.css`
+
+Every push to `main` redeploys the site on Vercel.

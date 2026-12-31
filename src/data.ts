@@ -3,12 +3,7 @@
 export const profile = {
   name: "Shreyash Mishra",
   firstName: "Shreyash",
-  roles: [
-    "AI / ML Engineer",
-    "Full-Stack Developer",
-    "RAG & LLM Builder",
-    "Backend Engineer",
-  ],
+  role: "AI / ML engineer and full-stack developer",
   tagline:
     "CS undergrad at SRM IST building LLM-powered systems, scalable backends and products that solve real problems, from the database to the pixels.",
   location: "Chennai, India",
@@ -116,78 +111,72 @@ export const skills: { name: string; icon: string; cat: SkillCategory }[] = [
 
 export type Project = {
   title: string;
-  emoji: string;
   description: string;
   tags: string[];
+  /** A real screenshot in public/projects, with a description for people who cannot see it. */
+  image?: string;
+  alt?: string;
   github?: string;
   live?: string;
-  featured?: boolean;
-  gradient: string;
 };
 
+/** The first one is shown large. */
 export const projects: Project[] = [
   {
     title: "HealthNet",
-    emoji: "🚑",
     description:
-      "AI healthcare provider verification. Cross-checks the NPI registry API, provider websites and phone data, then gives each provider a confidence score.",
-    tags: ["Next.js", "Node.js", "Tailwind", "Vercel"],
+      "Tap where it hurts on a 3D body, or describe it in English, Hindi or Hinglish. HealthNet suggests which type of doctor to see, finds one nearby and opens directions. It works for India and the US, puts emergency numbers first, and checks Indian doctors against the national medical register. On 212 symptom descriptions kept aside for testing, its written rules suggested a sensible doctor first 82% of the time.",
+    tags: ["Next.js", "TypeScript", "Three.js", "Gemini API"],
+    image: "/projects/healthnet.webp",
+    alt: "HealthNet home page: a 3D clay figure beside the question Where does it hurt?",
     github: "https://github.com/Shreyash289/HealthNet",
     live: "https://health-net-pink.vercel.app/",
-    featured: true,
-    gradient: "from-rose-500 via-fuchsia-500 to-violet-600",
   },
   {
     title: "CAREVIA",
-    emoji: "💜",
-    description:
-      "Digital survivor repository that connects survivors of acid attacks and fires with NGOs and companies that are hiring.",
-    tags: ["Web Platform", "Social Impact", "Vercel"],
+    description: "Digital survivor repository that connects survivors of acid attacks and fires with NGOs and companies that are hiring.",
+    tags: ["Web platform", "Vercel"],
+    image: "/projects/carevia.webp",
+    alt: "CAREVIA sign-in page with the line Where careers begin again",
     live: "https://carevia-pi-mocha.vercel.app/",
-    featured: true,
-    gradient: "from-violet-500 via-purple-500 to-indigo-600",
   },
   {
     title: "PULSE-R24",
-    emoji: "📰",
-    description:
-      "Automated news generator and mailer. Filters news by date, state and field, builds PDF reports and emails them to recipients on demand.",
+    description: "Automated news generator and mailer. Filters news by date, state and field, builds PDF reports and emails them to recipients on demand.",
     tags: ["Python", "REST APIs", "SMTP", "PDF"],
+    image: "/projects/pulse.webp",
+    alt: "PULSE-R24 page of latest briefs with a featured cyclone report",
     live: "https://pluse-r24-scim.vercel.app/#/",
-    featured: true,
-    gradient: "from-cyan-400 via-sky-500 to-blue-600",
-  },
-  {
-    title: "EvoDoc",
-    emoji: "🩺",
-    description:
-      "Hospital management desktop app with role-based portals for nurses, receptionists and doctors: patient intake, appointments and clinical records.",
-    tags: ["JavaScript", "Role-based Auth"],
-    github: "https://github.com/Shreyash289/EvoDoc",
-    gradient: "from-emerald-400 via-teal-500 to-cyan-600",
   },
   {
     title: "FedAgriXAI",
-    emoji: "🌾",
     description: "Crop disease detection that trains across simulated farms without leaf images leaving the farm, and shows a Grad-CAM heatmap explaining each diagnosis.",
-    tags: ["Python", "Federated Learning", "Grad-CAM", "Streamlit"],
+    tags: ["Python", "Federated learning", "Grad-CAM", "Streamlit"],
+    image: "/projects/fedagrixai.webp",
+    alt: "Pairs of diseased leaves and the heatmaps that show what the model looked at",
     github: "https://github.com/Shreyash289/FedAgriXAI",
-    gradient: "from-lime-400 via-green-500 to-emerald-600",
+  },
+  {
+    title: "EvoDoc",
+    description: "Hospital management app with role-based portals for nurses, receptionists and doctors: patient intake, appointments and clinical records.",
+    tags: ["JavaScript", "Role-based access"],
+    image: "/projects/evodoc.webp",
+    alt: "EvoDoc sign-in page for hospital staff",
+    github: "https://github.com/Shreyash289/EvoDoc",
+    live: "https://evo-doc-two.vercel.app",
   },
   {
     title: "Hostel Maintenance Tracker",
-    emoji: "🏠",
     description: "Complaint tracker for hostel room maintenance, containerised with Docker for a Linux course project.",
     tags: ["MERN", "Docker", "Linux"],
     github: "https://github.com/Shreyash289/Hostel-Maintenance-Tracker",
-    gradient: "from-sky-400 via-indigo-500 to-violet-600",
   },
 ];
 
 export const achievements = [
-  { icon: "🏆", title: "3rd Place, SRM ACM Symposium Hackathon", text: "Plus L&T CreaTech 2026, Guidewire DEVTrails 2026, IBM Datathon 2026 and Samsung Metaverse Ideathon." },
-  { icon: "🏛️", title: "Chairman, IEEE IT Society, SRMIST", text: "Set up the society from the ground up; lead its core team and events." },
-  { icon: "🛡️", title: "Project for Rashtriya Raksha University", text: "Delivered a project for an institution under the Ministry of Home Affairs." },
+  { title: "3rd Place, SRM ACM Symposium Hackathon", text: "Plus L&T CreaTech 2026, Guidewire DEVTrails 2026, IBM Datathon 2026 and Samsung Metaverse Ideathon." },
+  { title: "Chairman, IEEE IT Society, SRMIST", text: "Set up the society from the ground up; lead its core team and events." },
+  { title: "Project for Rashtriya Raksha University", text: "Delivered a project for an institution under the Ministry of Home Affairs." },
 ];
 
 export const certifications = [
@@ -203,4 +192,27 @@ export const education = [
   { school: "SRM Institute of Science and Technology, Chennai", degree: "B.Tech, Computer Science & Engineering", period: "2024 – 2028", score: "CGPA 9.76" },
   { school: "Sunbeam School Lahartara, Varanasi", degree: "Class XII", period: "2023 – 2024", score: "85.2%" },
   { school: "Sunbeam School Lahartara, Varanasi", degree: "Class X", period: "2021 – 2022", score: "91.4%" },
+];
+
+/**
+ * The boat journey at the top of the page. `from` and `to` say when each stop's words are on screen (0 to 1);
+ * the places themselves are built in src/river/places.ts.
+ */
+export type Stop = { id: string; place: string; from: number; to: number; side?: "left" | "right"; title?: string; role?: string; when?: string; lines?: string[]; tags?: string[] };
+const job = (company: string) => experience.find((e) => e.company === company)!;
+const work = (company: string) => ({ title: company, role: job(company).role, when: `${job(company).period}, ${job(company).mode.replace(" · ", " in ").replace("Internship", "internship").replace("Remote", "remote").replace("On-site", "on-site")}`, lines: job(company).points, tags: job(company).tags });
+
+export const stops: Stop[] = [
+  { id: "top", place: "Start", from: 0, to: 0.085 },
+  {
+    id: "varanasi", place: "Varanasi", from: 0.15, to: 0.31, side: "right", title: "Varanasi", role: "Where I finished school", when: "2021 to 2024",
+    lines: ["Sunbeam School Lahartara: 91.4% in Class X, 85.2% in Class XII."],
+  },
+  { id: "experience", place: "Skill First Labs", from: 0.36, to: 0.475, side: "right", ...work("Skill First Labs") },
+  { id: "rashmi", place: "Rashmi Group", from: 0.53, to: 0.66, side: "left", ...work("Rashmi Group") },
+  { id: "nhpc", place: "NHPC", from: 0.71, to: 0.84, side: "right", ...work("NHPC Limited") },
+  {
+    id: "chennai", place: "Chennai", from: 0.91, to: 1, side: "right", title: "Chennai", role: "B.Tech in Computer Science, SRM Institute of Science and Technology", when: "2024 to 2028",
+    lines: ["CGPA 9.76 out of 10.", "I chair the IEEE IT Society at SRMIST, which I set up from the ground up."],
+  },
 ];

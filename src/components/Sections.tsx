@@ -1,116 +1,72 @@
 import { ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
-import { about, achievements, certifications, education, experience, profile, projects, type Project } from "../data";
-import { Reveal, Section, Tag } from "./ui";
+import { about, achievements, certifications, profile, projects, stats, type Project } from "../data";
+import { Reveal, Section, Slab } from "./ui";
 
 export function About() {
   return (
-    <Section id="about" title={<>A bit <span className="text-gradient">about me</span></>}>
-      <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
-        <Reveal className="space-y-5 text-lg leading-relaxed text-muted">
-          {about.map((p) => (
-            <p key={p}>{p}</p>
+    <Section id="about" title="What I do">
+      <div className="grid gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-20">
+        <div className="space-y-5 text-lg leading-relaxed">{about.map((p) => <p key={p}>{p}</p>)}</div>
+        <dl className="divide-y divide-line self-start border-y border-line">
+          {stats.map((s) => (
+            <div key={s.label} className="flex items-baseline justify-between gap-6 py-3.5">
+              <dt className="text-muted">{s.label}</dt>
+              <dd className="font-display text-4xl leading-none font-bold text-accent tabular-nums">{s.value}</dd>
+            </div>
           ))}
-        </Reveal>
-        <Reveal delay={0.1}>
-          <h3 className="font-display text-xl font-semibold">Education</h3>
-          <ul className="mt-4 divide-y divide-line border-y border-line">
-            {education.map((e) => (
-              <li key={e.degree} className="py-4">
-                <div className="flex justify-between gap-4 font-semibold">
-                  {e.degree}
-                  <span className="shrink-0 text-cyan">{e.score}</span>
-                </div>
-                <p className="mt-1 text-sm text-muted">{e.school}</p>
-                <p className="text-sm text-muted">{e.period}</p>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+        </dl>
       </div>
     </Section>
   );
 }
 
-export function Experience() {
+function Links({ p }: { p: Project }) {
+  const link = "inline-flex min-h-11 items-center gap-1.5 font-semibold text-accent underline-offset-4 hover:underline";
   return (
-    <Section id="experience" title={<>Where I've <span className="text-gradient">worked</span></>}>
-      <ol className="relative space-y-12 border-l-2 border-line pl-7 md:pl-10">
-        {experience.map((job) => (
-          <li key={job.company} className="relative">
-            <span className="absolute top-2 -left-[37px] h-4 w-4 rounded-full bg-gradient-to-br from-violet to-cyan ring-4 ring-bg md:-left-[49px]" />
-            <Reveal>
-              <p className="text-sm text-muted">
-                {job.period} · {job.mode}
-              </p>
-              <h3 className="mt-1 font-display text-2xl font-semibold">
-                {job.role} <span className="text-cyan">@ {job.company}</span>
-              </h3>
-              <ul className="mt-4 max-w-3xl list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-violet">
-                {job.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {job.tags.map((t) => (
-                  <Tag key={t}>{t}</Tag>
-                ))}
-              </div>
-            </Reveal>
-          </li>
-        ))}
-      </ol>
-    </Section>
-  );
-}
-
-function ProjectCard({ p }: { p: Project }) {
-  const link = "flex items-center gap-1.5 font-semibold transition hover:text-cyan";
-  return (
-    <article className="glass glow-border flex h-full flex-col rounded-3xl transition-transform duration-300 hover:-translate-y-1">
-      <div className={`relative grid place-items-center overflow-hidden rounded-t-3xl bg-gradient-to-br ${p.gradient} ${p.featured ? "h-44" : "h-28"}`}>
-        <span className="text-6xl drop-shadow-lg" aria-hidden>
-          {p.emoji}
-        </span>
-      </div>
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-2xl font-semibold">{p.title}</h3>
-        <p className="mt-3 flex-1 leading-relaxed text-muted">{p.description}</p>
-        <div className="mt-5 flex flex-wrap gap-2">
-          {p.tags.map((t) => (
-            <Tag key={t}>{t}</Tag>
-          ))}
-        </div>
-        <div className="mt-6 flex gap-6">
-          {p.live && (
-            <a href={p.live} target="_blank" rel="noreferrer" aria-label={`${p.title} live site`} className={link}>
-              Live site <ArrowUpRight size={18} />
-            </a>
-          )}
-          {p.github && (
-            <a href={p.github} target="_blank" rel="noreferrer" aria-label={`${p.title} source code`} className={link}>
-              <FaGithub size={18} /> Code
-            </a>
-          )}
-        </div>
-      </div>
-    </article>
+    <p className="flex flex-wrap gap-x-6">
+      {p.live && <a href={p.live} target="_blank" rel="noreferrer" aria-label={`${p.title} live site`} className={link}>Live site <ArrowUpRight size={18} aria-hidden /></a>}
+      {p.github && <a href={p.github} target="_blank" rel="noreferrer" aria-label={`${p.title} source code`} className={link}><FaGithub size={18} aria-hidden /> Code</a>}
+    </p>
   );
 }
 
 export function Projects() {
-  const ordered = [...projects.filter((p) => p.featured), ...projects.filter((p) => !p.featured)];
+  const [first, ...rest] = projects;
+  const pictured = rest.filter((p) => p.image), plain = rest.filter((p) => !p.image);
   return (
-    <Section id="projects" title={<>Things I've <span className="text-gradient">built</span></>} subtitle="Healthcare, social impact, news automation and applied AI.">
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {ordered.map((p, i) => (
-          <Reveal key={p.title} delay={(i % 3) * 0.08} className="h-full">
-            <ProjectCard p={p} />
-          </Reveal>
+    <Section id="projects" title="Things I have built">
+      <article className="grid items-center gap-8 lg:grid-cols-[1.45fr_1fr] lg:gap-14">
+        <Slab src={first.image!} alt={first.alt!} href={first.live} priority />
+        <div>
+          <h3 className="font-display text-5xl leading-none font-bold">{first.title}</h3>
+          <p className="mt-4 text-lg leading-relaxed">{first.description}</p>
+          <p className="mt-4 text-muted">{first.tags.join(", ")}</p>
+          <div className="mt-3"><Links p={first} /></div>
+        </div>
+      </article>
+      <div className="mt-20 grid gap-x-10 gap-y-14 md:grid-cols-2">
+        {pictured.map((p) => (
+          <article key={p.title}>
+            <Slab src={p.image!} alt={p.alt!} href={p.live ?? p.github} />
+            <h3 className="mt-6 font-display text-3xl leading-none font-bold">{p.title}</h3>
+            <p className="mt-2.5">{p.description}</p>
+            <p className="mt-2 text-muted">{p.tags.join(", ")}</p>
+            <Links p={p} />
+          </article>
         ))}
       </div>
-      <a href={`${profile.socials.github}?tab=repositories`} target="_blank" rel="noreferrer" className="mt-10 inline-flex items-center gap-2 font-semibold text-cyan hover:underline">
-        See all my repositories <ArrowUpRight size={18} />
+      <ul className="mt-14 divide-y divide-line border-y border-line">
+        {plain.map((p) => (
+          <li key={p.title} className="grid gap-x-10 gap-y-1 py-6 md:grid-cols-[1fr_1.6fr_auto] md:items-center">
+            <h3 className="font-display text-2xl leading-tight font-bold">{p.title}</h3>
+            <p>{p.description} <span className="text-muted">{p.tags.join(", ")}</span></p>
+            <Links p={p} />
+          </li>
+        ))}
+      </ul>
+      <a href={`${profile.socials.github}?tab=repositories`} target="_blank" rel="noreferrer" className="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-accent underline-offset-4 hover:underline">
+        All my repositories on GitHub <ArrowUpRight size={18} aria-hidden />
       </a>
     </Section>
   );
@@ -118,32 +74,22 @@ export function Projects() {
 
 export function Achievements() {
   return (
-    <Section id="achievements" title={<>Achievements & <span className="text-gradient">certifications</span></>}>
-      <div className="grid gap-12 lg:grid-cols-2">
+    <Section id="achievements" title="Achievements and certificates">
+      <div className="grid gap-14 lg:grid-cols-2">
+        <ul className="space-y-8">
+          {achievements.map((a) => (
+            <li key={a.title}>
+              <h3 className="font-display text-3xl leading-tight font-bold">{a.title}</h3>
+              <p className="mt-1.5 max-w-lg text-lg text-muted">{a.text}</p>
+            </li>
+          ))}
+        </ul>
         <Reveal>
-          <ul className="space-y-8">
-            {achievements.map((a) => (
-              <li key={a.title} className="flex gap-5">
-                <span className="text-4xl" aria-hidden>
-                  {a.icon}
-                </span>
-                <div>
-                  <h3 className="font-display text-xl font-semibold">{a.title}</h3>
-                  <p className="mt-1 leading-relaxed text-muted">{a.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <ul className="glass divide-y divide-line rounded-3xl px-6">
+          <ul className="divide-y divide-line border-y border-line">
             {certifications.map((c) => (
-              <li key={c.title} className="flex items-center justify-between gap-4 py-4">
-                <div>
-                  <p className="font-semibold">{c.title}</p>
-                  <p className="text-sm text-muted">{c.org}</p>
-                </div>
-                {c.badge && <span className="shrink-0 rounded-full bg-violet-600 px-3 py-1 text-xs font-semibold text-white">{c.badge}</span>}
+              <li key={c.title} className="flex items-center justify-between gap-4 py-3.5">
+                <div><p className="font-semibold">{c.title}</p><p className="text-muted">{c.org}</p></div>
+                {c.badge && <span className="shrink-0 font-display text-xl font-semibold text-accent">{c.badge}</span>}
               </li>
             ))}
           </ul>
